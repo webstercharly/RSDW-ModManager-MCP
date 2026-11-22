@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "mcp",
+  "name": "Dragonwilds MCP",
+  "description": "Read-only local diagnostics and loaded-world observation for MCP clients.",
+  "version": "1.0.0",
+  "order": 90,
+  "entry": "module.lua",
+  "ui": {
+    "menuLabel": "MCP",
+    "actions": []
+  }
+}
