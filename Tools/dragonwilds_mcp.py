@@ -20,7 +20,7 @@ Category = Literal["chests", "buried_chests", "mining", "trees", "anima"]
 BossScope = Literal["bosses", "dragons", "mini_bosses", "all"]
 DiagnosticSource = Literal["mod_manager", "ue4ss", "game", "all"]
 DiagnosticSeverity = Literal["warning", "error", "timing", "all"]
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.0.1"
 
 
 def find_ue4ss_log() -> Path:
@@ -235,13 +235,20 @@ def profile_session() -> dict[str, Any]:
     """Read recent load, streaming and public MCP timings, even with the game closed."""
     game, loader = tail(GAME_LOG), tail(UE4SS_LOG)
     seconds = last_match(r"Took ([0-9.]+) seconds to LoadMap\(/Game/Maps/World/[^)]+\)", game)
-    streaming = [line.strip() for line in game.splitlines() if "Streaming performance changed:" in line]
-    diagnostics = [line.strip() for line in loader.splitlines()
-                   if "[ModManager]" in line and ("MCP read-only" in line or "game-thread tick:" in line)]
+    game_lines = game.splitlines()
+    streaming = [redact(line.strip()) for line in game_lines if "Streaming performance changed:" in line]
+    timing_markers = ("MCP read-only", "game-thread tick:", "Store save ", "Scheduler callback ", "Scheduler pass:")
+    diagnostics = [redact(line.strip()) for line in loader.splitlines()
+                   if "[ModManager]" in line and any(marker in line for marker in timing_markers)]
+    movement = [match.group("time") for line in game_lines
+                if "CreateSavedMove: Hit limit of " in line and " saved moves" in line
+                if (match := GAME_LINE.match(line))]
     return {
         "world_load_seconds": float(seconds) if seconds else None,
         "streaming_transitions": streaming[-8:],
         "mod_timings": diagnostics[-24:],
+        "saved_move_limit_warnings": len(movement),
+        "last_saved_move_limit_warning_times": movement[-8:],
         "game_log_available": bool(game),
         "ue4ss_log_available": bool(loader),
     }

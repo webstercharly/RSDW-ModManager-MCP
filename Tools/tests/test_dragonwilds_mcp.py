@@ -37,6 +37,16 @@ class PublicBoundaryTests(unittest.TestCase):
             SERVER.boss_states("all", 2000)
         request.assert_called_once_with("boss_states", 15, scope="all", range_m=2000)
 
+    def test_profile_counts_saved_move_warnings_and_redacts_timings(self) -> None:
+        game = "[2026.11.24-21.08.52:476][655]LogNetPlayerMovement: Warning: CreateSavedMove: Hit limit of 96 saved moves"
+        loader = r"[2026-11-24 21:06:19.207] [Lua] [ModManager] Store save C:\Users\alice\settings"
+        with patch.object(SERVER, "tail", side_effect=[game, loader]), patch.object(SERVER, "request_game") as request:
+            result = SERVER.profile_session()
+        self.assertEqual(result["saved_move_limit_warnings"], 1)
+        self.assertEqual(result["last_saved_move_limit_warning_times"], ["2026.11.24-21.08.52:476"])
+        self.assertIn("%USERPROFILE%", result["mod_timings"][0])
+        request.assert_not_called()
+
     def test_redaction(self) -> None:
         text = r"C:\Users\alice\file aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
         self.assertEqual(SERVER.redact(text), r"%USERPROFILE%\file <redacted-id>")

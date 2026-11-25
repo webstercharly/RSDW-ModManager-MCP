@@ -1,5 +1,16 @@
 # Handoff
 
+## Session diagnostics (Python server 1.0.1)
+
+- The existing read-only profile includes save and scheduler timings and counts
+  native saved-move limit warnings in the bounded game log tail.
+- Profiles redact log text and report warning timestamps. The Lua bridge and
+  observation-only action allowlist stay on the existing 1.0.0 protocol.
+- Validate the published layout against installed game logs after updating the
+  Python server.
+
+- All six Python tests passed, including the profile redaction and saved-move count.
+
 ## Public read-only module 1.0.0
 
 - Objective: extract Dragonwilds diagnostics into an independently installable,

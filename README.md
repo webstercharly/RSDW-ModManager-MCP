@@ -22,7 +22,7 @@ The public MCP does not load private automation.
 | `player_status` | Health, hydration, hunger, fatigue and network role |
 | `scan_nearby` | Loaded chests, ore, trees or anima vents; two samples compare cache reuse |
 | `boss_states` | Loaded catalogued bosses, dragons and mini-bosses |
-| `profile_session` | Recent world-load, streaming and MCP timing lines |
+| `profile_session` | Recent world-load and streaming timings, save and scheduler phases, and saved-move limit warnings |
 | `recent_diagnostics` | Bounded, filtered, redacted log diagnostics |
 
 ## Install
