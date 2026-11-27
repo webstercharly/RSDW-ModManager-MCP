@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "mcp",
+  "boundaryScanPaths": ["Modules"],
+  "forbiddenPatterns": [
+    { "pattern": "(ExecuteConsoleCommand|SpawnActor|Server_|write_provider|action_registry|reload\\.request)", "reason": "public MCP gameplay write or generic executor" }
+  ],
+  "validatePng": false
+}

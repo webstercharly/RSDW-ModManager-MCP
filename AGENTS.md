@@ -20,3 +20,4 @@ Repository rules:
   player/world generation change.
 - Parse every changed Lua file, validate every changed JSON file, compile/test
   Python, and keep live results separate from static validation in `HANDOFF.md`.
+- Run `Tools/Test-PublicPackage.ps1` before a public commit or handoff.
